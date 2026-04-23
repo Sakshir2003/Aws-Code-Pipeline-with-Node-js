@@ -1,0 +1,20 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo Installing dependencies...
+      - npm install
+  build:
+    commands:
+      - echo Running build and tests...
+      - npm test
+  post_build:
+    commands:
+      - echo Packaging application...
+      - zip -r app.zip .
+      - aws s3 cp app.zip s3://project7cicd/
+
+artifacts:
+  files:
+    - '**/*'
